@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozy Corner · Little things. Big happiness.</title>
+<meta name="description" content="Handmade goodies, flowers, keychains and cute gifts by Ananyaa & Shamya. Find our stall at Manipal Hospital, Whitefield.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF6EA;--cocoa:#6B3420;--blush:#F8CFD4;--butter:#EFE9B8;--caramel:#C98B5B;--ink:#4A2415;--r:26px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.script{font-family:'Kaushan Script',cursive;color:var(--cocoa);font-weight:400}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--caramel);outline-offset:3px}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+section{padding:80px 0}
+
+/* hero */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;position:relative;padding:60px 20px 90px;background:radial-gradient(circle at 20% 10%,var(--blush) 0,transparent 40%),radial-gradient(circle at 85% 80%,var(--butter) 0,transparent 45%)}
+.hero h1{font-size:clamp(4.5rem,18vw,11rem);line-height:.85;letter-spacing:-2px}
+.hero h1 span{display:block;opacity:0;transform:translateY(40px) rotate(-3deg);animation:pop .9s cubic-bezier(.2,.9,.3,1.3) forwards}
+.hero h1 span:nth-child(2){animation-delay:.25s;margin-left:.6em}
+@keyframes pop{to{opacity:1;transform:none}}
+.tag{display:inline-block;background:var(--butter);padding:8px 22px;border-radius:50px;font-weight:600;margin:28px 0 8px;animation:fade 1s .8s both}
+.by{font-family:'Kaushan Script';color:var(--caramel);font-size:1.3rem;animation:fade 1s 1s both}
+@keyframes fade{from{opacity:0}}
+.btn{display:inline-block;border:0;cursor:pointer;font:800 1.05rem Nunito;background:var(--cocoa);color:#fff;padding:15px 34px;border-radius:50px;text-decoration:none;margin-top:26px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-3px) scale(1.03);background:#8a4630}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.alt{background:var(--blush);color:var(--cocoa);margin:0}
+.float{position:absolute;font-size:2rem;will-change:transform;pointer-events:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(46px) scale(.97);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv.l{transform:translateX(-60px)}.rv.r{transform:translateX(60px)}
+.rv.l.in,.rv.r.in{transform:none}
+
+/* about / info */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.pill{background:#fff;border:2px dashed var(--caramel);border-radius:var(--r);padding:26px;text-align:center}
+.pill h3{font-size:1.6rem;margin-bottom:6px}
+.pill:nth-child(2){background:var(--blush);border-color:#e9a2ad}
+.pill:nth-child(3){background:var(--butter);border-color:#cfc77a}
+.pill:nth-child(odd){transform:rotate(-1.2deg)}.pill:nth-child(even){transform:rotate(1.2deg)}
+.pill.rv.in:nth-child(odd){transform:rotate(-1.2deg)}.pill.rv.in:nth-child(even){transform:rotate(1.2deg)}
+
+/* menu */
+.sec-title{text-align:center;font-size:clamp(2.4rem,7vw,4rem);margin-bottom:8px}
+.sub{text-align:center;margin-bottom:44px;opacity:.8}
+.cat{margin-bottom:56px}
+.cat>h3{font-size:2rem;margin-bottom:18px;display:inline-block;background:var(--butter);padding:2px 26px;border-radius:50px}
+.cat:nth-of-type(even)>h3{background:var(--blush)}
+.cat small{display:block;margin:-6px 0 14px;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 8px 24px rgba(107,52,32,.1);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 16px 32px rgba(107,52,32,.18)}
+.card .ph{overflow:hidden;aspect-ratio:4/3;background:var(--blush)}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.card:hover img{transform:scale(1.08)}
+.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:space-between}
+.card h4{font-size:1.05rem;line-height:1.25}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:800;color:var(--caramel);font-size:1.15rem}
+.qty{display:flex;align-items:center;gap:4px;background:var(--cream);border-radius:50px;padding:3px}
+.qty button{width:32px;height:32px;border-radius:50%;border:0;background:var(--cocoa);color:#fff;font-size:1.1rem;cursor:pointer;transition:transform .15s}
+.qty button:active{transform:scale(.85)}
+.qty span{min-width:24px;text-align:center;font-weight:800}
+
+/* checkout */
+.checkout{background:linear-gradient(var(--cream),var(--blush) 140%)}
+.panel{background:#fff;border-radius:34px;padding:clamp(22px,4vw,44px);box-shadow:0 14px 40px rgba(107,52,32,.14);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;padding:13px 16px;border:2px solid #efd9cf;border-radius:16px;background:var(--cream);color:var(--ink);transition:border .2s}
+input:focus,textarea:focus{outline:0;border-color:var(--caramel)}
+textarea{resize:vertical;min-height:70px}
+.hint{font-size:.88rem;opacity:.75;margin-top:6px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btns .btn{padding:10px 18px;font-size:.92rem;margin-top:0}
+.sum{background:var(--cream);border-radius:20px;padding:18px;margin-bottom:18px}
+.sum li{list-style:none;display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #e2c9ba;gap:10px}
+.sum .tot{font-size:1.5rem;font-weight:800;color:var(--cocoa);border:0;padding-top:12px}
+.empty{opacity:.7;text-align:center;padding:8px}
+.note{background:var(--butter);border-radius:22px;padding:18px 20px}
+.note p{margin-top:6px;font-size:.95rem}
+.err{color:#b3261e;font-weight:600;margin-top:12px;min-height:1.4em}
+
+/* cart bar + modal */
+.bar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:var(--cocoa);color:#fff;border-radius:50px;padding:12px 14px 12px 26px;display:flex;gap:18px;align-items:center;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);font-weight:800;white-space:nowrap}
+.bar.show{transform:translate(-50%,0)}
+.bar a{background:var(--blush);color:var(--cocoa);padding:10px 20px;border-radius:50px;text-decoration:none}
+.modal{position:fixed;inset:0;background:rgba(74,36,21,.6);display:none;place-items:center;z-index:30;padding:20px}
+.modal.show{display:grid}
+.modal>div{background:var(--cream);border-radius:34px;padding:38px;max-width:440px;text-align:center;animation:pop2 .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop2{from{opacity:0;transform:scale(.7)}}
+.modal h2{font-size:2.4rem}
+footer{text-align:center;padding:50px 20px 110px;background:var(--cocoa);color:var(--cream)}
+footer .script{color:var(--blush);font-size:2rem}
+footer a{margin:0 8px;color:var(--butter)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 span,.tag,.by{opacity:1;transform:none}html{scroll-behavior:auto}}
+[hidden]{display:none!important}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:700 .9rem Nunito;border:2px solid #efd9cf;background:var(--cream);color:var(--cocoa);padding:8px 14px;border-radius:50px;cursor:pointer}
+.seg button.on{background:var(--cocoa);color:#fff;border-color:var(--cocoa)}
+.res{list-style:none;padding:0;margin-top:10px}
+.res button{display:block;width:100%;text-align:left;font:inherit;font-size:.92rem;background:var(--cream);border:2px solid #efd9cf;border-radius:14px;padding:10px 12px;margin-bottom:6px;cursor:pointer}
+.res button:hover{border-color:var(--caramel)}
+.picked{margin-top:12px;background:var(--butter);border-radius:16px;padding:12px 14px;font-size:.95rem}
+#prog{position:fixed;top:0;left:0;height:4px;width:100%;background:linear-gradient(90deg,var(--blush),var(--caramel),var(--cocoa));transform:scaleX(0);transform-origin:0 50%;z-index:40}
+.hero h1 i{display:inline-block;font-style:normal}
+/* when GSAP is running it controls the reveals, so switch off the CSS fallbacks */
+.js-gsap .rv{opacity:1;transition:none}
+.js-gsap .rv:not(.pill){transform:none}
+.js-gsap .hero h1 span,.js-gsap .tag,.js-gsap .by{animation:none;opacity:1;transform:none}
+.js-gsap .card{transition:box-shadow .3s}
+.js-gsap .card.ready{transition:transform .3s,box-shadow .3s}
+html.js-scrollto{scroll-behavior:auto}
+.hero{overflow:hidden}
+section{position:relative;overflow:hidden}
+.wrap{position:relative;z-index:1}
+.blob{position:absolute;border-radius:50%;pointer-events:none;opacity:.5;z-index:0}
+.b1{width:260px;height:260px;background:var(--blush);left:-90px;top:6%}
+.b2{width:200px;height:200px;background:var(--butter);right:-60px;bottom:8%}
+.b3{width:300px;height:300px;background:var(--blush);right:-110px;top:4%}
+.b4{width:220px;height:220px;background:var(--butter);left:-80px;bottom:12%}
+.b5{width:260px;height:260px;background:var(--butter);left:-90px;top:10%}
+.deco{position:absolute;font-size:2.6rem;pointer-events:none;z-index:0;opacity:.85}
+.cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-weight:700;color:var(--cocoa);opacity:.75;text-align:center}
+.cue span{display:block;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(6px)}}
+#aisle{padding:0}
+.stage{position:relative;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(var(--cream) 0,var(--blush) 100%)}
+.floor{position:absolute;left:-40%;right:-40%;bottom:0;height:50%;transform:perspective(420px) rotateX(58deg);transform-origin:50% 100%;
+ background:repeating-linear-gradient(0deg,rgba(201,139,91,.32) 0 5px,transparent 5px 90px),repeating-linear-gradient(90deg,rgba(201,139,91,.22) 0 4px,transparent 4px 120px),linear-gradient(var(--butter),#f6dcc3);
+ background-position:0px 0px,0px 0px,0px 0px}
+.intro{position:absolute;top:10vh;left:0;right:0;text-align:center;padding:0 20px;z-index:2}
+.intro h1{font-size:clamp(3.4rem,13vw,7.5rem);line-height:.95}
+.intro p{margin-top:8px}
+.intro .cue{position:static;transform:none;margin-top:18px}
+.prod{position:absolute;left:50%;top:40%;width:min(240px,44vw);background:#fff;border:0;border-radius:24px;padding:10px;box-shadow:0 18px 40px rgba(107,52,32,.25);font:inherit;color:var(--ink);cursor:pointer;visibility:hidden;text-align:left;z-index:2}
+.prod img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
+.prod b{display:block;margin-top:8px;line-height:1.2}
+.prod span{color:var(--caramel);font-weight:800}
+.cartwrap{position:absolute;left:0;right:0;bottom:5vh;display:flex;justify-content:center;pointer-events:none;z-index:3}
+.cart{pointer-events:auto;position:relative;width:min(250px,52vw);background:none;border:0;cursor:pointer;font:inherit;color:var(--cocoa);text-align:center}
+.cart svg{width:100%;display:block}
+.wheel{transform-box:fill-box;transform-origin:center}
+.cart b{position:absolute;top:-6px;right:14%;min-width:30px;height:30px;border-radius:30px;background:var(--cocoa);color:#fff;display:grid;place-items:center;font-size:.95rem;padding:0 8px}
+.cart small{display:block;font-weight:800;margin-top:2px}
+.sign{position:absolute;top:16%;left:0;right:0;text-align:center;visibility:hidden;z-index:3;padding:0 20px}
+.sign p{font-size:clamp(2rem,7vw,3.4rem)}
+.aisle-flat,.flat .stage{height:auto}
+.flat .stage{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;padding:40px 20px 80px}
+.flat .prod{position:static;width:auto;visibility:visible}
+.flat .floor,.flat .cartwrap,.flat .sign{display:none}
+.flat .intro{position:static;grid-column:1/-1}
+.sheet{position:fixed;inset:0;background:rgba(74,36,21,.55);display:grid;place-items:end center;z-index:35}
+.sheet-card{background:var(--cream);width:min(460px,100%);border-radius:30px 30px 0 0;padding:22px 22px 28px;position:relative}
+.sheet-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block}
+.sheet-card h3{font-size:1.9rem;margin:12px 0 2px}
+.sheet-card .row{margin:14px 0}
+.x{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:1rem}
+.sum .qty{padding:1px}.sum .qty button{width:26px;height:26px;font-size:.95rem}
+.bill{background:#fff;border:2px dashed var(--caramel);border-radius:16px;padding:14px;margin:14px 0;text-align:left;font-size:.92rem}
+.modal>div{max-height:92vh;overflow:auto}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<section id="aisle">
+  <div class="stage" id="stage">
+    <div class="floor" aria-hidden="true"></div>
+    <div class="intro">
+      <h1 class="script">Cozy Corner</h1>
+      <p class="tag">Little things. Big happiness ♡</p>
+      <p>📍 Manipal Hospital, Whitefield · 10 AM onwards</p>
+      <p class="cue" aria-hidden="true">scroll to push the cart · tap anything you like<span>↓</span></p>
+    </div>
+    <div class="sign"><p class="script">That's everything!</p><a class="btn" href="#order">Go to the checkout counter</a></div>
+    <div class="cartwrap"><button class="cart" id="cart" aria-label="Open checkout counter">
+      <svg viewBox="0 0 220 170" aria-hidden="true">
+        <path d="M8 20H44L66 112H182" fill="none" stroke="#6B3420" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M52 40H206L184 106H68Z" fill="#fff" stroke="#6B3420" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M92 40L96 106M130 40V106M168 40L164 106M58 72H198" stroke="#C98B5B" stroke-width="5" stroke-linecap="round"/>
+        <g class="wheel"><circle cx="88" cy="140" r="17" fill="#F8CFD4" stroke="#6B3420" stroke-width="6"/><path d="M88 126V154" stroke="#6B3420" stroke-width="5"/></g>
+        <g class="wheel"><circle cx="164" cy="140" r="17" fill="#F8CFD4" stroke="#6B3420" stroke-width="6"/><path d="M164 126V154" stroke="#6B3420" stroke-width="5"/></g>
+      </svg>
+      <b id="cartN">0</b><small id="cartT">Your cart</small>
+    </button></div>
+  </div>
+</section>
+
+<div class="sheet" id="pd" role="dialog" aria-modal="true" hidden>
+  <div class="sheet-card">
+    <button class="x" id="pdx" aria-label="Close">✕</button>
+    <img id="pdimg" alt="">
+    <h3 id="pdname"></h3><p id="pdnote"></p>
+    <div class="row"><span class="price" id="pdprice"></span>
+      <div class="qty"><button type="button" id="pdm" aria-label="Fewer">−</button><span id="pdq">1</span><button type="button" id="pdp" aria-label="More">+</button></div></div>
+    <button class="btn" id="pdadd" style="width:100%;margin:0">Add to cart</button>
+  </div>
+</div>
+
+<section class="checkout" id="order">
+  <span class="blob b5" data-speed="1.4" aria-hidden="true"></span>
+  <span class="deco" data-speed=".7" style="top:8%;right:7%" aria-hidden="true">💗</span>
+  <div class="wrap">
+  <h2 class="sec-title rv">Place your order</h2>
+  <p class="sub rv">Send us your order. We'll WhatsApp you the delivery charge and payment details.</p>
+  <form class="panel rv" id="form" novalidate>
+    <div>
+      <label for="name">Your name</label>
+      <input id="name" autocomplete="name" placeholder="e.g. Priya Sharma" required>
+      <label for="mobile">Mobile / WhatsApp number</label>
+      <input id="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit WhatsApp number" required>
+      <label>Delivery location</label>
+      <div class="seg">
+        <button type="button" class="on" data-m="g">Google Maps link</button>
+        <button type="button" data-m="s">Search address</button>
+        <button type="button" data-m="c">My location</button>
+      </div>
+      <div id="m-g">
+        <input id="glink" placeholder="Paste link, e.g. maps.app.goo.gl/…">
+        <div class="btns"><button type="button" class="btn alt" id="gbtn">Find address</button></div>
+        <p class="hint">In Google Maps: tap your pin → Share → Copy link.</p>
+      </div>
+      <div id="m-s" hidden>
+        <input id="qaddr" placeholder="Area, street or landmark, city">
+        <div class="btns"><button type="button" class="btn alt" id="sbtn">Search</button></div>
+        <ul class="res" id="res"></ul>
+      </div>
+      <div id="m-c" hidden>
+        <div class="btns"><button type="button" class="btn alt" id="geo">📍 Use my location</button></div>
+      </div>
+      <div class="picked" id="picked" hidden></div>
+      <input type="hidden" id="map">
+      <label for="addr">Flat / landmark (optional)</label>
+      <textarea id="addr" placeholder="Block, floor, ward, landmark…"></textarea>
+    </div>
+    <div>
+      <ul class="sum" id="sum"></ul>
+      <div class="note">
+        <strong>Good to know</strong>
+        <p>The total above is for your items only and <b>does not include delivery charges</b>. After you place the order, our team will WhatsApp you the final amount with delivery and the payment details. We dispatch once payment is confirmed.</p>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" id="submit" type="submit" style="width:100%">Place order</button>
+    </div>
+  </form>
+</div></section>
+
+<footer>
+  <p class="script">Let's spread positivity together ♡</p>
+  <p style="margin-top:10px"><a href="https://instagram.com/cozy__corner11.11" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/919663895448" target="_blank" rel="noopener">WhatsApp</a></p>
+</footer>
+
+<div class="modal" id="ok" role="dialog" aria-modal="true"><div>
+  <h2>Order received! 🎀</h2>
+  <p style="margin:12px 0 4px">Thank you, <b id="okName"></b>. Our team will WhatsApp you on <b id="okNum"></b> with the delivery charge and payment details.</p>
+  <div class="bill" id="bill"></div>
+  <button class="btn" onclick="location.reload()">Done</button>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<script>
+/* ====== SETTINGS ====== */
+// Paste your Google Apps Script web-app URL here (see setup steps). Orders are emailed through your Gmail.
+const SCRIPT_URL = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+
+/* ======================================================================
+   PRODUCTS: HOW TO ADD, REMOVE OR CHANGE THEM  (edit the list below, nothing else)
+   ----------------------------------------------------------------------
+   Each product is one line inside square brackets:
+
+       ["Product name", price, "Short note (optional)", "photo path (optional)"],
+
+   • name   – text in quotes. Shown on the card and in the order email.
+   • price  – a plain number in rupees, NO quotes and NO ₹ sign.  e.g. 149
+   • note   – optional line shown on the product sheet. Use "" to skip it.
+   • photo  – optional. Put your image in an "images" folder next to
+              index.html and write its path, e.g. "images/sunflower.jpg".
+              Leave it out and a coloured placeholder picture is shown.
+
+   EXAMPLES
+     Add a product:      ["Rose Bouquet", 249],
+     With note + photo:  ["Rose Bouquet", 249, "Fresh roses, wrapped in kraft paper", "images/rose.jpg"],
+     Photo but no note:  ["Rose Bouquet", 249, "", "images/rose.jpg"],
+     Change price:       edit the number, e.g. ["Sunflowers", 249],
+     Remove a product:   delete its whole line (or put // at the start of the line).
+     Sold out for now:   put // at the start of the line, remove the // when it's back.
+
+   RULES
+   • Keep the comma at the end of every product line, and keep the quotes straight (" not “ ”).
+   • Products appear in the aisle in the SAME ORDER as written here, alternating
+     left and right automatically. The scroll length adjusts by itself.
+   • Group headings ("cat") are just labels to keep this list tidy. Customers don't see them.
+   • To add a new group, copy a whole {cat:"...",items:[ ... ]}, line, change the name, and
+     list its products inside items:[ ... ].
+   ====================================================================== */
+const MENU = [
+ {cat:"Flowers",items:[["Lily Flowers",199],["Sunflowers",229],["Dual Colour Lilies",229]]},
+ {cat:"Keychains / Bag Charms",items:[["Dual Mini Lily Keychains",99],["Mini Sunflower Keychain",99],["Affirmation Keychains",79],["Evil Eye Keychain – Small",59],["Evil Eye Keychain – Medium",79],["Evil Eye Keychain – Large",99]]},
+ {cat:"Fridge Magnets",items:[["Spiderman",129],["Dog Theme",111],["Cat Theme",111],["Coffee",99],["Avengers",129],["Marvel",129],["Evil Eye",111]]},
+ {cat:"Little Treats",items:[["Calendar 2026",99],["Bookmark",49],["Mini Clips",49],["Mystery Gift",49,"Comes with a free affirmation note"]]},
+ {cat:"Christmas Trees 🎄",items:[["Christmas Tree – Medium",249],["Christmas Tree – Big",299]]}
+];
+const PALETTE=["F8CFD4","EFE9B8","FBE3C8","E3EFD9"];
+let n=0;
+const items=[];
+MENU.forEach(c=>c.items=c.items.map(([name,price,note,photo])=>{
+  const it={id:n++,name,price,note,qty:0,
+    img:photo||`https://placehold.co/480x360/${PALETTE[n%4]}/6B3420?text=${encodeURIComponent(name.split(" – ")[0])}`};
+  items.push(it);return it;}));
+
+const $=s=>document.querySelector(s);
+const rupee=v=>"₹"+v.toLocaleString("en-IN");
+
+/* ====== aisle: one product per item, placed by the scroll timeline below ====== */
+items.forEach(i=>{
+  $("#stage").insertAdjacentHTML("beforeend",`<button class="prod" id="p${i.id}" aria-label="${i.name}, ${rupee(i.price)}"><img src="${i.img}" alt=""><b>${i.name}</b><span>${rupee(i.price)}</span></button>`);
+  $("#p"+i.id).onclick=()=>openPd(i);
+});
+
+/* ====== product detail sheet + drop into cart ====== */
+let cur=null,pq=1;
+function openPd(it){
+  cur=it;pq=1;$("#pdimg").src=it.img;$("#pdimg").alt=it.name;$("#pdname").textContent=it.name;
+  $("#pdnote").textContent=it.note||"Handmade with love ♡";$("#pdprice").textContent=rupee(it.price);$("#pdq").textContent=1;
+  $("#pd").hidden=false;document.body.style.overflow="hidden";
+  if(window.gsap)gsap.fromTo(".sheet-card",{y:140,opacity:0},{y:0,opacity:1,duration:.45,ease:"back.out(1.4)"});
+}
+function closePd(){$("#pd").hidden=true;document.body.style.overflow=""}
+$("#pdx").onclick=closePd;
+$("#pd").addEventListener("click",e=>{if(e.target.id==="pd")closePd()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#pd").hidden)closePd()});
+$("#pdm").onclick=()=>$("#pdq").textContent=pq=Math.max(1,pq-1);
+$("#pdp").onclick=()=>$("#pdq").textContent=++pq;
+$("#pdadd").onclick=()=>{
+  const it=cur,img=$("#pdimg"),r=img.getBoundingClientRect(),c=$("#cart").getBoundingClientRect();
+  closePd();it.qty+=pq;update();
+  if(!window.gsap||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const f=img.cloneNode();
+  Object.assign(f.style,{position:"fixed",left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",borderRadius:"20px",objectFit:"cover",zIndex:50,pointerEvents:"none",margin:0});
+  document.body.appendChild(f);
+  const dx=c.left+c.width/2-(r.left+r.width/2),dy=c.top+c.height*.3-(r.top+r.height/2);
+  gsap.timeline({onComplete:()=>f.remove()})
+    .to(f,{x:dx,y:dy-60,scale:.28,rotation:160,duration:.6,ease:"power2.out"})
+    .to(f,{y:dy+30,scale:.12,opacity:.2,duration:.3,ease:"power2.in"})
+    .fromTo("#cart",{scaleY:1,transformOrigin:"50% 100%"},{scaleY:.88,duration:.1,yoyo:true,repeat:1,ease:"power1.inOut"},"-=.05")
+    .fromTo("#cartN",{scale:1.8},{scale:1,duration:.4,ease:"back.out(3)"},"<");
+};
+$("#cart").onclick=()=>{const t=$("#order");(window.gsap&&window.ScrollToPlugin)?gsap.to(window,{duration:1.6,ease:"power3.inOut",scrollTo:t}):t.scrollIntoView({behavior:"smooth"})};
+
+const total=()=>items.reduce((s,i)=>s+i.qty*i.price,0);
+const count=()=>items.reduce((s,i)=>s+i.qty,0);
+function update(){
+  const chosen=items.filter(i=>i.qty);
+  $("#sum").innerHTML=chosen.length
+    ?chosen.map(i=>`<li><span>${i.name}</span><span class="qty"><button type="button" data-id="${i.id}" data-d="-1" aria-label="Remove one ${i.name}">−</button><span>${i.qty}</span><button type="button" data-id="${i.id}" data-d="1" aria-label="Add one ${i.name}">+</button></span><span>${rupee(i.qty*i.price)}</span></li>`).join("")+`<li class="tot"><span>Items total</span><span>${rupee(total())}</span></li><li style="border:0;font-size:.85rem;opacity:.75;display:block">Delivery charges are not included. We'll confirm them on WhatsApp.</li>`
+    :`<li class="empty" style="border:0;display:block">Your cart is empty. Walk the aisle above and add something ☝️</li>`;
+  $("#cartN").textContent=count();
+  $("#cartT").textContent=count()?rupee(total())+" · tap to checkout":"Your cart";
+}
+$("#sum").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const it=items[b.dataset.id];it.qty=Math.max(0,it.qty+ +b.dataset.d);update()});
+update();
+
+/* ====== location ====== */
+let LOC=null,GLINK="";
+const setErr=m=>$("#err").textContent=m;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function setLoc(lat,lng,address){
+  lat=+lat;lng=+lng;LOC={lat,lng,address};
+  const link=`https://www.openstreetmap.org/?mlat=${lat.toFixed(6)}&mlon=${lng.toFixed(6)}#map=18/${lat.toFixed(6)}/${lng.toFixed(6)}`;
+  $("#map").value=link;setErr("");
+  const p=$("#picked");p.hidden=false;
+  p.innerHTML=`<b>📍 Delivering to</b><br>${esc(address)}<br><a href="${link}" target="_blank" rel="noopener">Check on map</a> · <small>Wrong spot? Pick again above.</small>`;
+}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));
+  ["g","s","c"].forEach(k=>$("#m-"+k).hidden=k!==b.dataset.m);
+});
+const busy=(btn,t,fn)=>async()=>{const o=btn.textContent;btn.disabled=true;btn.textContent=t;try{await fn()}finally{btn.disabled=false;btn.textContent=o}};
+
+// 1) Google Maps link -> Apps Script resolves it
+$("#gbtn").onclick=busy($("#gbtn"),"Finding…",async()=>{
+  const v=$("#glink").value.trim();
+  if(!v)return setErr("Paste a Google Maps link first.");
+  if(SCRIPT_URL.startsWith("PASTE"))return setErr("Link lookup isn't connected yet. Use “Search address” instead.");
+  try{
+    const r=await fetch(SCRIPT_URL+"?url="+encodeURIComponent(v));
+    const d=await r.json();
+    if(d.error)throw new Error(d.error);
+    GLINK=v;setLoc(d.lat,d.lng,d.address||d.name||"Pinned location");
+  }catch(x){setErr(x instanceof TypeError?"Couldn't reach the link lookup. Try “Search address” instead.":x.message)}
+});
+
+// 2) Type an address -> OpenStreetMap search
+$("#sbtn").onclick=busy($("#sbtn"),"Searching…",async()=>{
+  const q=$("#qaddr").value.trim();
+  if(q.length<3)return setErr("Type an area, street or landmark to search.");
+  try{
+    const r=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=in&q="+encodeURIComponent(q));
+    const a=await r.json();
+    $("#res").innerHTML=a.length?a.map((o,i)=>`<li><button type="button" data-i="${i}">${esc(o.display_name)}</button></li>`).join(""):"<li class='hint'>No match. Add the city or a nearby landmark.</li>";
+    $("#res").onclick=e=>{const b=e.target.closest("button");if(!b)return;const o=a[b.dataset.i];GLINK="";setLoc(o.lat,o.lon,o.display_name);$("#res").innerHTML=""};
+    setErr("");
+  }catch(x){setErr("Address search isn't reachable right now. Try the Google link option.")}
+});
+
+// 3) GPS
+$("#geo").onclick=busy($("#geo"),"Finding you…",()=>new Promise(done=>{
+  if(!navigator.geolocation){setErr("Location isn't available in this browser.");return done()}
+  navigator.geolocation.getCurrentPosition(async p=>{
+    const {latitude:a,longitude:b}=p.coords;let addr="Current location (GPS)";
+    try{const o=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${a}&lon=${b}`)).json();if(o.display_name)addr=o.display_name}catch(_){}
+    GLINK="";setLoc(a,b,addr);done();
+  },()=>{setErr("Couldn't get your location. Allow location access or use another option.");done()},{enableHighAccuracy:true,timeout:12000});
+}));
+
+/* ====== submit ====== */
+$("#form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const err=m=>($("#err").textContent=m,false);
+  const name=$("#name").value.trim(),mobile=$("#mobile").value.trim(),map=$("#map").value.trim();
+  if(!count())return err("Add at least one item from the menu.");
+  if(name.length<2)return err("Enter your name.");
+  if(!/^[6-9]\d{9}$/.test(mobile))return err("Enter a valid 10-digit mobile number.");
+  if(!LOC)return err("Choose your delivery location using one of the three options.");
+  err("");
+  const oid="CC"+Date.now().toString().slice(-6);
+  const lines=items.filter(i=>i.qty).map(i=>`${i.qty} x ${i.name} = ${rupee(i.qty*i.price)}`).join("\n");
+  const btn=$("#submit");btn.disabled=true;btn.textContent="Sending your order…";
+  try{
+    if(SCRIPT_URL.startsWith("PASTE"))throw new Error("order emails are not connected yet.");
+    await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({oid,name,mobile,map,address:LOC.address,gmap:GLINK,addr:$("#addr").value.trim(),items:lines,total:rupee(total()),
+        placed:new Date().toLocaleString("en-IN")})});
+    $("#okName").textContent=name;$("#okNum").textContent=mobile;
+    $("#bill").innerHTML=`<b>Temporary bill · #${oid}</b><ul style="list-style:none;padding:0;margin:8px 0">${items.filter(i=>i.qty).map(i=>`<li class="row"><span>${i.qty} × ${esc(i.name)}</span><span>${rupee(i.qty*i.price)}</span></li>`).join("")}</ul><div class="row"><b>Items total</b><b>${rupee(total())}</b></div><p class="hint">Delivery charge: to be confirmed. Payment: pending. We'll WhatsApp you the final bill and payment details.</p>`;$("#ok").classList.add("show");
+  }catch(x){
+    console.error(x);
+    err("Couldn't send the order: "+x.message+" You can also WhatsApp us on 9663895448.");
+    btn.disabled=false;btn.textContent="Place order";
+  }
+});
+
+/* ====== scroll animations ====== */
+const flat=()=>$("#aisle").classList.add("flat");
+if(window.gsap&&window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.ScrollToPlugin){gsap.registerPlugin(ScrollToPlugin);document.documentElement.classList.add("js-scrollto")}
+  document.documentElement.classList.add("js-gsap");
+  const mm=gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: reduce)",()=>{flat();return()=>$("#aisle").classList.remove("flat")});
+  mm.add("(prefers-reduced-motion: no-preference)",()=>{
+    // the aisle: scrolling pushes the cart forward, products fly in from alternating sides, scrolling back reverses it
+    gsap.set(".prod",{xPercent:-50,yPercent:-50});
+    const tl=gsap.timeline({defaults:{ease:"none"}});
+    tl.to(".intro",{autoAlpha:0,y:-80,scale:1.12,duration:1},.5);
+    items.forEach((it,i)=>{
+      const el="#p"+it.id,side=i%2?1:-1,t=1.4+i;
+      tl.fromTo(el,{autoAlpha:0,x:0,y:()=>-innerHeight*.08,scale:.15},{autoAlpha:1,x:()=>side*innerWidth*.27,y:0,scale:1,duration:1,ease:"power2.out"},t)
+        .to(el,{x:()=>side*innerWidth*.62,scale:1.6,autoAlpha:0,duration:.7,ease:"power2.in"},t+1.05);
+    });
+    tl.fromTo(".sign",{autoAlpha:0,y:50},{autoAlpha:1,y:0,duration:.8},">-.3");
+    const D=tl.duration();
+    tl.to(".floor",{backgroundPosition:`0px ${Math.round(D*420)}px,0px 0px,0px 0px`,duration:D},0)
+      .to(".wheel",{rotation:D*220,duration:D},0);
+    ScrollTrigger.create({animation:tl,trigger:"#aisle",start:"top top",end:()=>"+="+Math.round(D*innerHeight*.7),pin:true,scrub:.8,anticipatePin:1,invalidateOnRefresh:true});
+
+    gsap.to("#prog",{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:.3}});
+
+    // checkout counter
+    gsap.utils.toArray(".sec-title").forEach(t=>gsap.from(t,{y:60,opacity:0,scale:.9,duration:.9,ease:"back.out(1.5)",clearProps:"all",scrollTrigger:{trigger:t,start:"top 85%"}}));
+    gsap.utils.toArray(".sub").forEach(t=>gsap.from(t,{y:30,opacity:0,duration:.7,delay:.15,clearProps:"all",scrollTrigger:{trigger:t,start:"top 90%"}}));
+    gsap.from(".panel",{y:90,opacity:0,scale:.95,duration:1,ease:"power3.out",clearProps:"all",scrollTrigger:{trigger:".panel",start:"top 85%"}});
+    gsap.from(".panel > div > *",{y:26,opacity:0,stagger:.06,duration:.6,delay:.25,clearProps:"all",scrollTrigger:{trigger:".panel",start:"top 85%"}});
+    gsap.from("footer > *",{y:40,opacity:0,stagger:.15,duration:.8,scrollTrigger:{trigger:"footer",start:"top 92%"}});
+    gsap.utils.toArray("[data-speed]").forEach(el=>{
+      const sp=parseFloat(el.dataset.speed),span=()=>(sp-1)*(innerHeight+el.parentElement.offsetHeight)/2;
+      gsap.fromTo(el,{y:()=>span()},{y:()=>-span(),ease:"none",scrollTrigger:{trigger:el.parentElement,start:"top bottom",end:"bottom top",scrub:true,invalidateOnRefresh:true}});
+    });
+
+    // in-page links glide
+    const links=[...document.querySelectorAll('a[href^="#"]')];
+    const glide=e=>{const t=document.querySelector(e.currentTarget.getAttribute("href"));if(!t||!window.ScrollToPlugin)return;e.preventDefault();gsap.to(window,{duration:1.4,ease:"power3.inOut",scrollTo:{y:t,autoKill:true}})};
+    links.forEach(l=>l.addEventListener("click",glide));
+    return()=>links.forEach(l=>l.removeEventListener("click",glide));
+  });
+  addEventListener("load",()=>ScrollTrigger.refresh());
+}else{
+  flat();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
